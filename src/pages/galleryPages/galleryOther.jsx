@@ -178,7 +178,7 @@ export default function GalleryOther() {
                 </div>
 
                 <div className="-mx-10 mt-2 flex flex-col md:flex-row space-y-2 md:space-y-0 md:space-x-2">
-                    <AboutButton />
+                    <AboutButton /> <ContactButton /> <CommissionsButton />
                 </div>
 
 
