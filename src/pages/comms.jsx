@@ -128,18 +128,18 @@ const FeesTab = ({ setCurrentTab }) => {
                 <br />
             </div>
 
-            <div className="font-bold font-jura">Dramatic Composition/Foreshortening</div>
+
+            <div className="font-bold font-jura">Dramatic Composition</div>
             <div>
 
                 <div className="ml-2">
                     Render: $50-200+<br /><br />
 
-                    This typically refers to pieces with multiple characters interacting, elaborate backgrounds, and what have you.<br />
-                    Basically, the ‘lock-in’ fee for TCG card art quality.<br /><br />
+                    This typically refers to pieces with multiple characters interacting, elaborate backgrounds, formatting around atypical specs (for example, books or layered merchandise), and so on.<br /><br />
 
                     I will likely go back and forth with you on thumbnailing and each step of the piece if you pay this charge, and it will be a more involved process than my usual.<br /><br />
 
-                    This is optional and I’ll confirm with you whether you want to pay that additional charge for a stronger composition. For the majority of clients, this will likely not matter unless you’re a nut about technical art skills.<br />
+                    This is optional and I’ll confirm with you whether you want to pay that additional charge for a stronger composition. For the majority of clients, this will likely not matter.<br />
                 </div>
             </div>
             <br />
