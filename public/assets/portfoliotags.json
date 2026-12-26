@@ -324,7 +324,7 @@
         "tagType": "source"
     },
     "horse": {
-        "fullName": "Horse",
+        "fullName": "horse",
         "tagType": "species"
     },
     "fefw": {
@@ -337,6 +337,10 @@
     },
     "halo": {
         "fullName": "Halo",
+        "tagType": "source"
+    },
+    "codegeass": {
+        "fullName": "Code Geass",
         "tagType": "source"
     }
 }

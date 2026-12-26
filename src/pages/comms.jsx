@@ -338,11 +338,28 @@ export default function Commissions() {
         if (searchParams.get("tab") !== null) {
             setCurrentTab(searchParams.get("tab"))
             setPrevTab(searchParams.get("tab"))
+        } else {
+
+            searchParams.set("tab", "intro")
+            let urlString = window.location.href.split(/[?#]/)[0] + "?tab=intro"
+            history.replaceState({}, "Commissions", urlString)
         }
         fetch('assets/portfolio.json').then((res) => res.json()).then((portfolioData) => {
             setPortfolioJson(portfolioData)
         })
     }, [])
+
+
+
+    useEffect(() => {
+        if (searchParams.get("tab") !== null && searchParams.get("tab") !== currentTab) {
+            setCurrentTab(searchParams.get("tab"))
+
+            let urlString = window.location.href.split(/[?#]/)[0] + "?tab=" + searchParams.get("tab")
+            history.replaceState({}, "Commissions", urlString)
+        }
+    }, [searchParams.get("tab")])
+
 
     //TODO: Change to nested routes instead of old queryparam implementation
 

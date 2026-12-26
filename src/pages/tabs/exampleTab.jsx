@@ -12,7 +12,17 @@ import { useEffect } from "react"
 import { portfolioData } from '../../api/galleryAPI';
 
 
+const prices = {
+    "Chibi": "$45+",
+    "Bust": "$80+",
+    "Halfbody": "$200+",
+    "Fullbody": "$250+",
+    "Reference Sheet": "$700-800+",
+}
 
+const getPriceLabel = (title) => {
+    return title + " - " + prices[title]
+}
 
 export const ImageExample = ({ fileName, height = "md:h-60" }) => {
     const [isOpen, setIsOpen] = useState(false)
@@ -113,7 +123,7 @@ const MoreExamplesAccordion = ({ children }) => {
 }
 
 const ChibiTab = () => {
-    return <CommExample id="chibi" title="Chibi - $45+" >
+    return <CommExample id="chibi" title={getPriceLabel("Chibi")} >
         <div className="italic">Note: I also offer <Link to="https://ko-fi.com/c/84efda28db"
 
             target="_blank"
@@ -146,7 +156,7 @@ const ChibiTab = () => {
 }
 
 const BustTab = () => {
-    return <CommExample id="bust" title="Bust - $60+" >
+    return <CommExample id="bust" title={getPriceLabel("Bust")} >
         <div className="flex flex-row flex-wrap">
             <ImageExample fileName="yammark comm" />
             <ImageExample fileName="trunswicked comm with sig" />
@@ -164,16 +174,17 @@ const BustTab = () => {
 }
 
 const HalfbodyTab = () => {
-    return <CommExample id="halfbody" title="Halfbody - $120+" >
-        Standard halfbody. Most detailed textures come free (unless stated in Additional Fees), though please specify the level of realism if necessary.
-        <br />(e.g. the cat anthros have different levels of fur detail)<br />
+    return <CommExample id="halfbody" title={getPriceLabel("Halfbody")} >
+        Standard halfbody, counts as waist up. Knee length/stronger body language may count as Fullbody.
+        <br />Most detailed textures come free (unless stated in Additional Fees), though please specify the level of realism if necessary.
+        <br /><br />(Note: For first two examples, Josuke is halfbody (waist up) and Gawain is halfbody (waist up))<br />
 
         <div className="flex flex-row flex-wrap">
-            <ImageExample fileName="danarei comm sig" height="md:h-100" />
-            <ImageExample fileName="ordell card render 2 finalizing" height="md:h-100" />
+            <ImageExample fileName="crazy diamond" height="md:h-100" />
+            <ImageExample fileName="gawain big print" height="md:h-100" />
         </div>
         <div className="flex flex-row flex-wrap">
-            <ImageExample fileName="quill comm sig" height="md:h-65" />
+            <ImageExample fileName="kimmy oc comm" height="md:h-65" />
             <ImageExample fileName="rook comm journal with sig" height="md:h-65" />
         </div>
         <div>
@@ -201,17 +212,19 @@ const HalfbodyTab = () => {
 }
 
 const FullbodyTab = () => {
-    return <CommExample id="fullbody" title="Fullbody - $180+" >
+    return <CommExample id="fullbody" title={getPriceLabel("Fullbody")} >
         Standard fullbody render. Most of the rules from Halfbody apply here, as well.
 
 
         <div className="flex flex-row flex-wrap">
-            <ImageExample fileName="ekaitz sword unsheathing small" height="md:h-100" />
-            <ImageExample fileName="duftmon comm siggy" height="md:h-100" />
+            <ImageExample fileName="halo comm siggy" height="md:h-100" />
+
+            <ImageExample fileName="racecar vence comm" height="md:h-100" />
         </div>
         <div className="flex flex-row flex-wrap">
-            <ImageExample fileName="medabots at" height="md:h-65" />
-            <ImageExample fileName="nick non af" height="md:h-65" />
+            <ImageExample fileName="duftmon comm siggy" height="md:h-100" />
+            <ImageExample fileName="zephagamon preview" height="md:h-100" />
+            <ImageExample fileName="random diego render ig" height="md:h-100" />
         </div>
         <MoreExamplesAccordion>
             <div className="flex flex-row flex-wrap">
@@ -219,7 +232,6 @@ const FullbodyTab = () => {
             </div>
             <div className="flex flex-row flex-wrap">
                 <ImageExample fileName="more dell wings render" height="md:h-65" />
-                <ImageExample fileName="check out this sick new skell" height="md:h-65" />
             </div>
             <div className="flex flex-row flex-wrap">
                 <ImageExample fileName="slashy comm watermark" height="md:h-90" />
@@ -238,7 +250,7 @@ const FullbodyTab = () => {
 }
 
 const RefSheetsTab = () => {
-    return <CommExample id="refsheet" title="Reference Sheets ($400-500+)" >
+    return <CommExample id="refsheet" title={getPriceLabel("Reference Sheet")} >
         Reference sheets! Can just be front/back flats, or even shaded. (More $$$ for shaded.)
         Please ask me for a quote so we can discuss. Price estimate is for <i>lightly shaded, front/side/back turnarounds.</i><br /><br />
         Unlike what's stated in the ToS, I will likely have a back-and-forth with you to finalize details.<br /><br />
@@ -430,24 +442,25 @@ export const ExampleTab = ({ setCurrentTab }) => {
         <TableOfContents tocDict={{
             "chibi": {
                 id: "chibi",
-                title: "Chibi - $45+"
+                title: getPriceLabel("Chibi")
             },
             "bust": {
                 id: "bust",
-                title: "Bust- $60+"
+                title: getPriceLabel("Bust")
             },
             "half": {
                 id: "halfbody",
-                title: "Halfbody - $120+"
+                title: getPriceLabel("Halfbody")
             },
             "full": {
                 id: "fullbody",
-                title: "Fullbody - $180+"
+                title: getPriceLabel("Fullbody")
             },
+            /*
             "ref": {
                 id: "refsheet",
-                title: "Reference Sheet - $400-500"
-            },
+                title: getPriceLabel("Reference Sheet")
+            },*/
             "bg": {
                 id: "background",
                 title: "Backgrounds"
@@ -465,7 +478,10 @@ export const ExampleTab = ({ setCurrentTab }) => {
             <p>You can also <b className="text-green-500">click on the images</b> to see a larger preview!</p>
 
 
-            <Link to="/gallery">
+            <Link to={{
+                pathname: "/gallery",
+            }}
+            >
                 <div className={`flex flex-row items-center gap-x-2 text-green-500 mt-2
                     text-lg bg-zinc-900 rounded-lg w-fit px-2 py-2 font-jura font-bold border-2 border-zinc-500
                     transition duration-100
@@ -484,8 +500,8 @@ export const ExampleTab = ({ setCurrentTab }) => {
         <hr />
         <FullbodyTab />
         <hr />
-        <RefSheetsTab />
-        <hr />
+        {/*<RefSheetsTab />
+        <hr />*/}
         <BGTab />
         <hr />
         <SpritesTab />

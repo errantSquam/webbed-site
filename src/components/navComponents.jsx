@@ -18,7 +18,7 @@ export const GalleryNav = ({ activePage }) => {
         <div className="text-xl hidden lg:flex lg:flex-row lg:gap-x-2">
             |&nbsp;
             {
-                "Illustration Creatures Mecha".split(" ").map((i) => {
+                "Illustration Creatures Mecha Other".split(" ").map((i) => {
                     return <span><Link to={`/gallery/${i.toLowerCase()}`} className={activePage === i && "underline"}>
                         {i}</Link> | </span>
                 })
